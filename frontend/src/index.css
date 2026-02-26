@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    --background: 0.1 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.13 0 0;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.13 0 0;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.5 0.22 27;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.6 0 0;
+    --accent: 0.5 0.22 27;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.5 0.22 27;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.5 0.22 27;
+    --chart-1: 0.5 0.22 27;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.13 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.5 0.22 27;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.5 0.22 27;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-black text-brand-white;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-red {
+    @apply bg-brand-red text-brand-white font-bold uppercase tracking-widest px-8 py-3 transition-all duration-300;
+    box-shadow: 0 0 0 transparent;
+  }
+  .btn-red:hover {
+    box-shadow: 0 0 20px 4px rgba(204, 0, 0, 0.55), 0 0 40px 8px rgba(204, 0, 0, 0.25);
+    @apply bg-brand-red-bright;
+  }
+
+  .btn-outline-red {
+    @apply border-2 border-brand-red text-brand-red font-bold uppercase tracking-widest px-8 py-3 transition-all duration-300 bg-transparent;
+  }
+  .btn-outline-red:hover {
+    @apply bg-brand-red text-brand-white;
+    box-shadow: 0 0 20px 4px rgba(204, 0, 0, 0.45);
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 24px 4px rgba(204, 0, 0, 0.35), 0 0 60px 10px rgba(204, 0, 0, 0.12);
+    border-color: rgba(204, 0, 0, 0.5);
+  }
+
+  .nav-link {
+    @apply text-brand-white/80 uppercase tracking-widest text-sm font-medium transition-all duration-200;
+  }
+  .nav-link:hover {
+    @apply text-brand-red;
+    text-shadow: 0 0 10px rgba(204, 0, 0, 0.6);
+  }
+
+  .section-animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .red-divider {
+    @apply w-16 h-1 bg-brand-red mx-auto my-4;
+  }
+
+  .red-divider-left {
+    @apply w-16 h-1 bg-brand-red my-4;
+  }
+}
+
+@layer utilities {
+  .font-cursive {
+    font-family: 'Dancing Script', cursive;
+  }
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .text-glow-red {
+    text-shadow: 0 0 20px rgba(204, 0, 0, 0.7), 0 0 40px rgba(204, 0, 0, 0.4);
+  }
+}

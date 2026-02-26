@@ -1,0 +1,94 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T11:09:24.281Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Remove the slide-in cart drawer (CartDrawer, CartDrawerContent, CartItem components) and the cart icon badge from the Navbar entirely. Replace the cart-based flow with a direct 'Buy Now' purchase flow throughout the site.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/components/CartDrawer.tsx",
+          "frontend/src/components/CartDrawerContent.tsx",
+          "frontend/src/components/CartItem.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/components/CartDrawer.tsx",
+          "frontend/src/components/CartDrawerContent.tsx",
+          "frontend/src/components/CartItem.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Redesign the homepage Featured Product section to showcase a single main product — 'Iron Stringer' — with a large product image, product name, price displayed below the image, a size selection dropdown, a quantity selector, and a prominent red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FeaturedProducts.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/FeaturedProducts.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Create a dedicated product page (route: /product/:id) with a large image gallery, product description, size guide section, fabric details section, shipping info section, and a single strong red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProductPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Create a dedicated full-page checkout route (/checkout) with input fields for Full Name, Email, Phone, Address, City, and Pincode. Include payment option selection with UPI, Razorpay, Stripe, Debit/Credit Card, and Cash on Delivery. Style the page with the dark matte black theme (#111111 background), red accents (#CC0000), and white typography. Include a prominent red 'Place Order' confirmation button.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Update React Router configuration in App.tsx to support the new routes: '/' for the homepage, '/product/:id' for individual product pages, and '/checkout' for the dedicated checkout page. Wrap routes with CartProvider only if cart state is still needed for quantity/size tracking en route to checkout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CartDrawer.tsx",
+    "frontend/src/components/CartDrawerContent.tsx",
+    "frontend/src/components/CartItem.tsx",
+    "frontend/src/components/FeaturedProducts.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/ProductPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

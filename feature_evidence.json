@@ -1,0 +1,98 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-slide-in-cart-drawer-cartdrawer-cartdrawercontent-cartitem-components-and-the-cart-icon-badge-from-the-navbar-entirely-replace-the-cart-based-flow-with-a-direct-buy-now-purchase-flow-throughout-the-site",
+      "featureTitle": "Remove the slide-in cart drawer (CartDrawer, CartDrawerContent, CartItem components) and the cart icon badge from the Navbar entirely. Replace the cart-based flow with a direct 'Buy Now' purchase flow throughout the site.",
+      "files": [
+        "frontend/src/components/CartDrawer.tsx",
+        "frontend/src/components/CartDrawerContent.tsx",
+        "frontend/src/components/CartItem.tsx",
+        "frontend/src/components/Navbar.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-redesign-the-homepage-featured-product-section-to-showcase-a-single-main-product-iron-stringer-with-a-large-product-image-product-name-price-displayed-below-the-image-a-size-selection-dropdown-a-quantity-selector-and-a-prominent-red-buy-now-button-clicking-buy-now-navigates-the-user-to-the-dedicated-checkout-page",
+      "featureTitle": "Redesign the homepage Featured Product section to showcase a single main product — 'Iron Stringer' — with a large product image, product name, price displayed below the image, a size selection dropdown, a quantity selector, and a prominent red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+      "files": [
+        "frontend/src/components/FeaturedProducts.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dedicated-product-page-route-product-id-with-a-large-image-gallery-product-description-size-guide-section-fabric-details-section-shipping-info-section-and-a-single-strong-red-buy-now-button-clicking-buy-now-navigates-the-user-to-the-dedicated-checkout-page",
+      "featureTitle": "Create a dedicated product page (route: /product/:id) with a large image gallery, product description, size guide section, fabric details section, shipping info section, and a single strong red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+      "files": [
+        "frontend/src/pages/ProductPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dedicated-full-page-checkout-route-checkout-with-input-fields-for-full-name-email-phone-address-city-and-pincode-include-payment-option-selection-with-upi-razorpay-stripe-debit-credit-card-and-cash-on-delivery-style-the-page-with-the-dark-matte-black-theme-111111-background-red-accents-cc0000-and-white-typography-include-a-prominent-red-place-order-confirmation-button",
+      "featureTitle": "Create a dedicated full-page checkout route (/checkout) with input fields for Full Name, Email, Phone, Address, City, and Pincode. Include payment option selection with UPI, Razorpay, Stripe, Debit/Credit Card, and Cash on Delivery. Style the page with the dark matte black theme (#111111 background), red accents (#CC0000), and white typography. Include a prominent red 'Place Order' confirmation button.",
+      "files": [
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-react-router-configuration-in-app-tsx-to-support-the-new-routes-for-the-homepage-product-id-for-individual-product-pages-and-checkout-for-the-dedicated-checkout-page-wrap-routes-with-cartprovider-only-if-cart-state-is-still-needed-for-quantity-size-tracking-en-route-to-checkout",
+      "featureTitle": "Update React Router configuration in App.tsx to support the new routes: '/' for the homepage, '/product/:id' for individual product pages, and '/checkout' for the dedicated checkout page. Wrap routes with CartProvider only if cart state is still needed for quantity/size tracking en route to checkout.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

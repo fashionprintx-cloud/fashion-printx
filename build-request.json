@@ -1,0 +1,137 @@
+{
+  "kind": "build_request",
+  "title": "Rebuild Fashion PrintX as minimal premium ecommerce with full-page checkout",
+  "projectName": "Fashion PrintX",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Remove the slide-in cart drawer (CartDrawer, CartDrawerContent, CartItem components) and the cart icon badge from the Navbar entirely. Replace the cart-based flow with a direct 'Buy Now' purchase flow throughout the site.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Remove side cart drawer.",
+          "Do NOT use sliding cart. Use traditional ecommerce full page checkout flow."
+        ]
+      },
+      "acceptanceCriteria": [
+        "No slide-in cart drawer appears anywhere on the site",
+        "Cart icon badge is removed from the Navbar",
+        "Navbar contains the Fashion PrintX logo, nav links (Home, Shop, About, Contact), and a red 'Shop Now' button only"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Redesign the homepage Featured Product section to showcase a single main product — 'Iron Stringer' — with a large product image, product name, price displayed below the image, a size selection dropdown, a quantity selector, and a prominent red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Show only one main product (example: Iron Stringer)",
+          "Large product image",
+          "Price below",
+          "Size selection dropdown",
+          "Quantity selector",
+          "Big red 'BUY NOW' button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage features exactly one featured product (Iron Stringer)",
+        "Product image is large and prominently displayed",
+        "Price is shown below the product image",
+        "A size selection dropdown is present with at least S, M, L, XL options",
+        "A quantity selector (increment/decrement) is present",
+        "A red 'BUY NOW' button navigates to the checkout page on click"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Create a dedicated product page (route: /product/:id) with a large image gallery, product description, size guide section, fabric details section, shipping info section, and a single strong red 'BUY NOW' button. Clicking 'BUY NOW' navigates the user to the dedicated checkout page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Large image gallery",
+          "Product description",
+          "Size guide section",
+          "Fabric details",
+          "Shipping info",
+          "Single strong Buy Now button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Route /product/:id renders the product page",
+        "Page displays a large image gallery with at least one product image",
+        "Page includes product description, size guide, fabric details, and shipping info sections",
+        "A single prominent red 'BUY NOW' button is displayed and navigates to the checkout page"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Create a dedicated full-page checkout route (/checkout) with input fields for Full Name, Email, Phone, Address, City, and Pincode. Include payment option selection with UPI, Razorpay, Stripe, Debit/Credit Card, and Cash on Delivery. Style the page with the dark matte black theme (#111111 background), red accents (#CC0000), and white typography. Include a prominent red 'Place Order' confirmation button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Dedicated checkout page (not popup)",
+          "Fields: Full Name, Email, Phone, Address, City, Pincode",
+          "Payment options: UPI, Razorpay, Stripe, Debit/Credit Card, Cash on Delivery (optional)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Route /checkout renders a full dedicated checkout page (not a modal or drawer)",
+        "Form includes fields: Full Name, Email, Phone, Address, City, Pincode",
+        "Payment section offers selectable options: UPI, Razorpay, Stripe, Debit/Credit Card, Cash on Delivery",
+        "Page is styled with matte black background, red accents, and white typography",
+        "A red 'Place Order' button is displayed at the bottom of the form"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Update React Router configuration in App.tsx to support the new routes: '/' for the homepage, '/product/:id' for individual product pages, and '/checkout' for the dedicated checkout page. Wrap routes with CartProvider only if cart state is still needed for quantity/size tracking en route to checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "When user clicks Buy Now → go to full dedicated checkout page",
+          "One product per page (no merged cart sidebar)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to '/' renders the homepage",
+        "Navigating to '/product/:id' renders the product detail page",
+        "Navigating to '/checkout' renders the checkout page",
+        "Buy Now buttons on both the homepage featured product and product pages route to /checkout"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not use a slide-in cart drawer or cart sidebar anywhere in the app",
+    "Checkout must be a full dedicated page, not a modal or popup",
+    "Do not modify files under frontend/src/hooks/ (immutable paths)",
+    "Do not modify files under frontend/src/components/ui/ (immutable paths)",
+    "All new pages must use the dark matte black (#111111) background, red (#CC0000) accents, and white typography consistent with the existing brand theme"
+  ],
+  "nonGoals": [
+    "Implementing real payment gateway integrations (Razorpay, Stripe, UPI) — UI selection only",
+    "Backend order storage or order management system",
+    "User authentication or login flow",
+    "Multi-product cart persistence across sessions",
+    "Mobile app or PWA features"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

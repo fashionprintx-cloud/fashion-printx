@@ -1,0 +1,109 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Rebuild Fashion PrintX as minimal premium ecommerce with full-page checkout",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Remove slide-in cart drawer and cart icon badge from Navbar, eliminating cart-based flow in favor of direct 'Buy Now' purchase flow",
+      "acceptanceCriteria": [
+        "No slide-in cart drawer appears anywhere on the site",
+        "Cart icon badge is removed from the Navbar",
+        "Navbar contains the Fashion PrintX logo, nav links (Home, Shop, About, Contact), and a red 'Shop Now' button only"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Remove cart icon with item count badge and CartDrawer toggle functionality. Replace with a red 'Shop Now' button that smooth-scrolls to the products section. Keep mobile hamburger menu and smooth-scroll nav links (Home, Shop, About, Contact)."
+        },
+        {
+          "path": "frontend/src/components/CartDrawer.tsx",
+          "operation": "delete",
+          "description": "Delete the slide-in cart drawer component as it is no longer part of the purchase flow."
+        },
+        {
+          "path": "frontend/src/components/CartDrawerContent.tsx",
+          "operation": "delete",
+          "description": "Delete the cart drawer content component as the cart drawer is being removed."
+        },
+        {
+          "path": "frontend/src/components/CartItem.tsx",
+          "operation": "delete",
+          "description": "Delete the individual cart item component as the cart UI is being removed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Redesign homepage Featured Product section to showcase a single main product 'Iron Stringer' with large image, price, size selector, quantity controls, and red 'BUY NOW' button that navigates to checkout",
+      "acceptanceCriteria": [
+        "Homepage features exactly one featured product (Iron Stringer)",
+        "Product image is large and prominently displayed",
+        "Price is shown below the product image",
+        "A size selection dropdown is present with at least S, M, L, XL options",
+        "A quantity selector (increment/decrement) is present",
+        "A red 'BUY NOW' button navigates to the checkout page on click"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FeaturedProducts.tsx",
+          "operation": "modify",
+          "description": "Replace the multi-product grid with a single centered featured product display for 'Iron Stringer'. Use the generated product image at frontend/public/assets/generated/product-stringer.dim_600x600.png. Display product name, price below the image, a size selection dropdown (S, M, L, XL), a quantity selector with increment/decrement buttons, and a prominent red 'BUY NOW' button that navigates to /checkout using React Router's useNavigate hook. Maintain dark theme styling with red accents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Create dedicated product page at /product/:id with large image gallery, product description, size guide, fabric details, shipping info, and red 'BUY NOW' button navigating to checkout",
+      "acceptanceCriteria": [
+        "Route /product/:id renders the product page",
+        "Page displays a large image gallery with at least one product image",
+        "Page includes product description, size guide, fabric details, and shipping info sections",
+        "A single prominent red 'BUY NOW' button is displayed and navigates to the checkout page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductPage.tsx",
+          "operation": "create",
+          "description": "Create a new product detail page component that accepts a product ID from route params. Display a large image gallery section (start with a single product image), product name and price header, product description section, size guide section with a size chart, fabric details section, and shipping info section. Include a size selector dropdown, quantity controls, and a single prominent red 'BUY NOW' button that navigates to /checkout. Use the dark matte black (#111111) background, red (#CC0000) accents, and white typography. Fetch product data using the product ID from the backend interface if needed, or use static fallback data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Create dedicated full-page checkout route at /checkout with customer info form, payment option selection, dark theme styling, and red 'Place Order' button",
+      "acceptanceCriteria": [
+        "Route /checkout renders a full dedicated checkout page (not a modal or drawer)",
+        "Form includes fields: Full Name, Email, Phone, Address, City, Pincode",
+        "Payment section offers selectable options: UPI, Razorpay, Stripe, Debit/Credit Card, Cash on Delivery",
+        "Page is styled with matte black background, red accents, and white typography",
+        "A red 'Place Order' button is displayed at the bottom of the form"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create a full-page checkout component with a form containing input fields for Full Name, Email, Phone, Address, City, and Pincode. Add a payment options section with radio buttons or a dropdown for selecting UPI, Razorpay, Stripe, Debit/Credit Card, or Cash on Delivery. Style the page with a dark matte black background (#111111), red accents (#CC0000) for labels and borders, and white typography. Include form validation and a prominent red 'Place Order' button at the bottom that handles form submission (UI only, no real payment processing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Update React Router configuration in App.tsx to support new routes for homepage, product pages, and checkout page",
+      "acceptanceCriteria": [
+        "Navigating to '/' renders the homepage",
+        "Navigating to '/product/:id' renders the product detail page",
+        "Navigating to '/checkout' renders the checkout page",
+        "Buy Now buttons on both the homepage featured product and product pages route to /checkout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the single-page App component structure with React Router's BrowserRouter, Routes, and Route components. Define routes: '/' for the homepage (Navbar, Hero, Quotes, FeaturedProducts, Banner, About, Footer), '/product/:id' for the ProductPage component, and '/checkout' for the CheckoutPage component. Keep CartProvider wrapping the routes to maintain any necessary cart state for size/quantity tracking. Import and wire ProductPage and CheckoutPage components."
+        }
+      ]
+    }
+  ]
+}
